@@ -1,0 +1,95 @@
+<!--
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Partage de Recettes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="img">
+<header>
+    <img src="images.jpeg">
+    <h1>🍽️ Mes Recettes</h1>
+    <nav>
+        <a href="#recettes">Recettes</a>
+        <a href="#ajouter">Ajouter une recette</a>
+    </nav>
+</header>
+
+<section id="recettes">
+    <h2>📖 Recettes partagées</h2>
+    <div id="liste-recettes"></div>
+</section>
+
+<section id="ajouter">
+    <h2>➕ Ajouter une recette</h2>
+
+    <input type="text" id="nom" placeholder="Nom de la recette">
+    <textarea id="description" placeholder="Description de la recette"></textarea>
+    <button onclick="ajouterRecette()">Ajouter</button>
+</section>
+
+<script src="script.js"></script>
+</div>
+</body>
+</html>
+-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Recettes du Monde</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- MENU ICON -->
+<div class="menu-icon" onclick="toggleMenu()">☰</div>
+
+<!-- MENU -->
+<ul id="menu">
+    <li onclick="showSection('recettes')">Recettes</li>
+    <li onclick="showSection('ajouter')">Ajouter votre recette</li>
+    <li onclick="showSection('contact')">Contact</li>
+</ul>
+
+<!-- ACCUEIL -->
+<section id="accueil" class="section active">
+    <h1>🍲 Recettes du Monde</h1>
+    <p>Découvrez des saveurs incroyables</p>
+</section>
+
+<!-- RECETTES -->
+<section id="recettes" class="section">
+    <h2>Choisissez un pays</h2>
+
+    <div class="pays">
+        <button onclick="showPays('maroc')">Maroc</button>
+        <button onclick="showPays('france')">France</button>
+        <button onclick="showPays('italy')">Italie</button>
+    </div>
+
+    <div id="images-recettes"></div>
+    <div id="detail-recette"></div>
+</section>
+
+<!-- AJOUTER RECETTE -->
+<section id="ajouter" class="section">
+    <h2>Ajouter votre recette</h2>
+
+    <input type="text" placeholder="Nom de la recette">
+    <textarea placeholder="Description"></textarea>
+    <button>Envoyer</button>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+    <h2>Contact</h2>
+    <p>Email : contact@recettes.com</p>
+    <p>Téléphone : 0600000000</p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
