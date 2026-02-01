@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Food Explorer - Découvrez la gastronomie mondiale</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset et styles généraux */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f8f8;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* En-tête */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: #ff7b00;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .logo span {
+            color: #ff7b00;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: #222;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .country-menu {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .country-menu li {
+            position: relative;
+        }
+        
+        .country-menu a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 18px 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .country-menu a:hover, .country-menu a.active {
+            background-color: #333;
+            color: #ff7b00;
+            border-bottom: 3px solid #ff7b00;
+        }
+        
+        .country-menu a i {
+            margin-right: 8px;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Section principale */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+            margin-bottom: 40px;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn-explore {
+            display: inline-block;
+            background-color: #ff7b00;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-explore:hover {
+            background-color: #e56b00;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 123, 0, 0.3);
+        }
+        
+        /* Section présentation */
+        .presentation {
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .presentation h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #222;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .presentation h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: #ff7b00;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .presentation p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 30px auto;
+            color: #555;
+        }
+        
+        /* Section pays */
+        .countries-section {
+            padding: 40px 0 80px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #222;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: #ff7b00;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .countries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .country-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .country-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .country-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .country-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .country-card:hover .country-img img {
+            transform: scale(1.1);
+        }
+        
+        .country-info {
+            padding: 25px;
+        }
+        
+        .country-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #222;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .country-info h3 i {
+            color: #ff7b00;
+        }
+        
+        .country-info p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .country-dishes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .dish-tag {
+            background-color: #f0f0f0;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #555;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: #ddd;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #fff;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background-color: #ff7b00;
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: #ff7b00;
+        }
+        
+        
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: #ff7b00;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .country-menu {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+            }
+            
+            .country-menu.show {
+                display: flex;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-container {
+                flex-wrap: wrap;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .presentation h2, .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .countries-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- En-tête -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-globe-americas"></i>
+                <h1>World <span>Food</span> Explorer</h1>
+            </div>
+            <p>Découvrez la richesse gastronomique à travers le monde</p>
+        </div>
+    </header>
+
+    <!-- Navigation par pays -->
+    <nav>
+        <div class="container nav-container">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="country-menu" id="countryMenu">
+                <li><a href="#home" class="active"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="#france"><i class="fas fa-bread-slice"></i> France</a></li>
+                <li><a href="#italy"><i class="fas fa-pizza-slice"></i> Italie</a></li>
+                <li><a href="#morocco"><i class="fas fa-utensils"></i> Maroc</a></li>
+                <li><a href="#china"><i class="fas fa-bowl-rice"></i> Chine</a></li>
+                <li><a href="#japan"><i class="fas fa-fish"></i> Japon</a></li>
+                <li><a href="#mexico"><i class="fas fa-pepper-hot"></i> Mexique</a></li>
+                <li><a href="#india"><i class="fas fa-mortar-pestle"></i> India</a></li>
+                <li><a href="#tunusie"><i class="fas fa-mortar"></i> Tunusie</a></li>
+
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Section héro -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Voyagez à travers les saveurs du monde</h2>
+            <p>Découvrez la diversité gastronomique de chaque pays, des plats emblématiques aux spécialités régionales. Une aventure culinaire à portée de clic.</p>
+            <a href="#countries" class="btn-explore">Explorer les cuisines</a>
+        </div>
+    </section>
+
+    <!-- Section présentation -->
+    <section class="presentation">
+        <div class="container">
+            <h2>La Gastronomie Mondiale</h2>
+            <p>Chaque pays possède une culture culinaire unique, façonnée par son histoire, ses traditions et ses ingrédients locaux. De la cuisine raffinée française aux épices vibrantes de l'Inde, en passant par les saveurs umami du Japon, notre site vous invite à un voyage gastronomique à travers les continents.</p>
+        </div>
+    </section>
+
+    <!-- Section pays -->
+    <section class="countries-section" id="countries">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cuisines du Monde</h2>
+            </div>
+            
+            <div class="countries-grid">
+                <!-- France -->
+                <div class="country-card" id="france">
+                    <div class="country-img">
+                        <img src="https://media.istockphoto.com/id/464644496/fr/photo/un-caf%C3%A9-et-des-croissants-contre-la-tour-eiffel-%C3%A0-paris-france.jpg?s=612x612&w=0&k=20&c=h1wINbVkSPmv-M3wnXwHrkuIBLtHSmJbrsw7GGqmgaU=" alt="Cuisine française">
+                    </div>
+                    <div class="country-info">
+                        <h3><i class="fas fa-flag"></i> France</h3>
+                        <p>La cuisine française est renommée pour sa diversité, ses techniques sophistiquées et son respect des produits de saison. Classée au patrimoine mondial de l'UNESCO.</p>
+                        <div class="country-dishes">
+                            <span class="dish-tag">Coq au vin</span>
+                            <span class="dish-tag">Bouillabaisse</span>
+                            <span class="dish-tag">Ratatouille</span>
+                            <span class="dish-tag">Croissant</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Italie -->
+                <div class="country-card" id="italy">
+                    <div class="country-img">
+                        <img src="https://www.casa-azzurra-italia.fr/wp-content/uploads/2025/01/CAZA_AZZURRA_JOURNEE_MONDIALE_GASTRONOMIE_ITALIENNE.jpg" alt="Cuisine italienne">
+                    </div>
+                    <div class="country-info">
+                        <h3><i class="fas fa-flag"></i> Italie</h3>
+                        <p>La cuisine italienne se caractérise par sa simplicité et l'utilisation d'ingrédients frais et de qualité. Chaque région possède ses spécialités uniques.</p>
+                        <div class="country-dishes">
+                            <span class="dish-tag">Pizza napolitaine</span>
+                            <span class="dish-tag">Pasta carbonara</span>
+                            <span class="dish-tag">Risotto</span>
+                            <span class="dish-tag">Tiramisu</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Maroc -->
+                <div class="country-card" id="morocco">
+                    <div class="country-img">
+                        <img src="https://resize.elle.fr/article_1280/var/plain_site/storage/images/elle-a-table/les-dossiers-de-la-redaction/news-de-la-redaction/recettes-faciles-cuisine-marocaine-4173785/100676152-1-fre-FR/Cuisine-marocaine-5-recettes-pour-s-y-mettre.jpg" alt="Cuisine marocaine">
+                    </div>
+                    <div class="country-info">
+                        <h3><i class="fas fa-flag"></i> Maroc</h3>
+                        <p>La cuisine marocaine est riche en épices et en saveurs, mêlant influences berbères, arabes et méditerranéennes. Un véritable festin pour les sens.</p>
+                        <div class="country-dishes">
+                            <span class="dish-tag">Couscous</span>
+                            <span class="dish-tag">Tajine</span>
+                            <span class="dish-tag">Pastilla</span>
+                            <span class="dish-tag">Méchoui</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chine -->
+                <div class="country-card" id="china">
+                    <div class="country-img">
+                        <img src="https://rizpresto.ma/wp-content/uploads/2024/08/chines-food.jpg" alt="Cuisine chinoise">
+                    </div>
+                    <div class="country-info">
+                        <h3><i class="fas fa-flag"></i> Chine</h3>
+                        <p>Avec ses huit grandes traditions culinaires régionales, la cuisine chinoise est l'une des plus diversifiées au monde, alliant équilibre, couleur et texture.</p>
+                        <div class="country-dishes">
+                            <span class="dish-tag">Canard laqué</span>
+                            <span class="dish-tag">Raviolis chinois</span>
+                            <span class="dish-tag">Mapo tofu</span>
+                            <span class="dish-tag">Poulet kung pao</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Japon -->
+                <div class="country-card" id="japan">
+                    <div class="country-img">
+                        <img src="https://www.radiofrance.fr/pikapi/images/e882eda4-77e2-41d4-adf9-4bbae1e31fea/1200x680?webp=false" alt="Cuisine japonaise">
+                    </div>
+                    <div class="country-info">
+                        <h3><i class="fas fa-flag"></i> Japon</h3>
+                        <p>La cuisine japonaise privilégie la fraîcheur des ingrédients, la présentation artistique et l'équilibre des saveurs. Une expérience gastronomique raffinée.</p>
+                        <div class="country-dishes">
+                            <span class="dish-tag">Sushi & Sashimi</span>
+                            <span class="dish-tag">Ramen</span>
+                            <span class="dish-tag">Tempura</span>
+                            <span class="dish-tag">Okonomiyaki</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mexique -->
+                <div class="country-card" id="mexico">
+                    <div class="country-img">
+                        <img src="https://www.gastronomiac.com/wp/wp-content/uploads/2022/08/Cuisine-mexicaine.jpg" alt="Cuisine mexicaine">
+                    </div>
+                    <div class="country-info">
+                        <h3><i class="fas fa-flag"></i> Mexique</h3>
+                        <p>La cuisine mexicaine, inscrite au patrimoine culturel immatériel de l'UNESCO, est une fusion vibrante de saveurs préhispaniques et d'influences espagnoles.</p>
+                        <div class="country-dishes">
+                            <span class="dish-tag">Tacos</span>
+                            <span class="dish-tag">Guacamole</span>
+                            <span class="dish-tag">Mole poblano</span>
+                            <span class="dish-tag">Chiles en nogada</span>
+                        </div>
+                    </div>
+                </div>
+           
+        
+         
+             <div class="country-card" id="india">
+                    <div class="country-img">
+                        <img src="https://cruzsmd.com/wp-content/uploads/2022/11/1-54.jpeg" alt="Cuisine indienne">
+                    </div>
+                    <div class="country-info">
+                        <h3><i class="fas fa-flag"></i> India</h3>
+                        <p>La gastronomie indienne est une mosaïque de saveurs complexes, riche en épices, herbes et légumes, variant fortement entre le Nord.</p>
+                        <div class="country-dishes">
+                            <span class="dish-tag">Butter Chicken</span>
+                            <span class="dish-tag">Masala Dosa</span>
+                            <span class="dish-tag">Biryani </span>
+                            <span class="dish-tag">Palak Paneer</span>
+                        </div>
+                    </div>
+                </div>
+             
+
+                <div class="country-card" id="tunisie">
+                    <div class="country-img">
+                        <img src="https://www.djerba-tunisie.com/wp-content/uploads/2025/04/street-food-staples-tunisia.png" alt="Cuisine indienne">
+                    </div>
+                    <div class="country-info">
+                        <h3><i class="fas fa-flag"></i> Tunisie</h3>
+                        <p>La gastronomie tunisienne, méditerranéenne et berbère, est réputée pour être épicée, riche en huile d'olive et parfumée à l'ail, au cumin et à la coriandre. </p>
+                        <div class="country-dishes">
+                            <span class="dish-tag">Chakchouka</span>
+                            <span class="dish-tag">Salade Méchouiaa</span>
+                            <span class="dish-tag">Lablabi  </span>
+                            <span class="dish-tag">Brik</span>
+                        </div>
+                    </div>
+                </div>
+            </div>    
+
+
+        </div> 
+ </section>
+        
+        
+
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>World Food Explorer</h3>
+                    <p>Découvrez les saveurs du monde à travers notre guide gastronomique. Nous célébrons la diversité culinaire et les traditions de chaque pays.</p>
+                    </div>
+            </div>
+                
+                <div class="footer-column">
+                    <h3>Pays à explorer</h3>
+                    <ul class="footer-links">
+                        <li><a href="#france">France</a></li>
+                        <li><a href="#italy">Italie</a></li>
+                        <li><a href="#morocco">Maroc</a></li>
+                        <li><a href="#china">Chine</a></li>
+                        <li><a href="#japan">Japon</a></li>
+                        <li><a href="#mexico">Mexique</a></li>
+                      <li><a href="#india">India</a></li>
+                     <li><a href="#tunusie">Tunisie</a></li>
+
+
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> hajarjabr4@gmail.com.com</li>
+                        <li><i class="fas fa-phone"></i> 0640093097</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Rabat, Maroc</li>
+                        <li>hajar jabr</li>
+                        <li>code appogée: 24003382</li>
+
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 World Food Explorer. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const countryMenu = document.getElementById('countryMenu');
+        
+        menuToggle.addEventListener('click', () => {
+            countryMenu.classList.toggle('show');
+        });
+        
+        // Navigation fluide vers les sections
+        const navLinks = document.querySelectorAll('.country-menu a');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                // Fermer le menu mobile si ouvert
+                countryMenu.classList.remove('show');
+                
+                // Mettre à jour la classe active
+                navLinks.forEach(item => item.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Si c'est un lien vers une section
+                if(this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#home') {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else {
+                        const targetElement = document.querySelector(targetId);
+                        if(targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                }
+            });
+        });
+        
+        // Mettre à jour le menu actif lors du défilement
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('.country-card, .hero');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}` || 
+                   (current === '' && link.getAttribute('href') === '#home')) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
